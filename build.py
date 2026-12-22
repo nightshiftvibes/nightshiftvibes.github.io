@@ -102,7 +102,7 @@ def page(lang, key, title, body):
     here = PAIRS[key][0 if lang == "en" else 1]
     there = PAIRS[key][1 if lang == "en" else 0]
     home = PAIRS["index"][0 if lang == "en" else 1]
-    nav = (f'<a href="{rel(here, home)}"{" aria-current=page" if key == "index" else ""}>{t["apps_h"]}</a>'
+    nav = (f'<a href="{GH}">GitHub</a>'
            f'<a href="{rel(here, there)}" hreflang="{t["other"]}" lang="{t["other"]}">{t["other_label"]}</a>')
     # The privacy page names the person responsible, so search engines should leave it out.
     robots = '<meta name="robots" content="noindex, noarchive">\n' if key == "privacy" else ""
