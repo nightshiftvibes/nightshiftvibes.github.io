@@ -1,4 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340">
+  <!-- Gentle motion, only for visitors who have not asked for reduced motion. -->
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .spark { animation: twinkle 5s ease-in-out infinite alternate; }
+      .s2 { animation-duration: 7s; animation-delay: -3s; }
+      .s3 { animation-duration: 6s; animation-delay: -5s; }
+      .stars { animation: glimmer 8s ease-in-out infinite alternate; }
+      .wave { animation: sway 7s ease-in-out infinite alternate; }
+      .w2 { animation: shimmer 5s ease-in-out infinite alternate; }
+      .w3 { animation-duration: 9s; animation-delay: -4s; animation-direction: alternate-reverse; }
+      .sail { animation: sail 150s linear -65s infinite; }
+      .bob { transform-origin: 249px 283px; animation: bob 4s ease-in-out infinite alternate; }
+    }
+    @keyframes twinkle { from { opacity: 1; } to { opacity: .25; } }
+    @keyframes glimmer { from { opacity: 1; } to { opacity: .6; } }
+    @keyframes sway { from { transform: translateX(-5px); } to { transform: translateX(5px); } }
+    @keyframes shimmer { from { transform: translateX(-3px); opacity: 1; } to { transform: translateX(3px); opacity: .65; } }
+    @keyframes sail { from { transform: translateX(-330px); } to { transform: translateX(430px); } }
+    @keyframes bob { from { transform: translateY(-.8px) rotate(-.7deg); } to { transform: translateY(1.2px) rotate(.7deg); } }
+  </style>
   <defs>
     <radialGradient id="sky">
       <stop stop-color="#aa93ff" stop-opacity=".85"/>
@@ -26,9 +46,9 @@
     <path id="spark" d="M0-6 1-1 6 0 1 1 0 6-1 1-6 0-1-1Z" fill="#edeaff"/>
   </defs>
   <ellipse cx="355" cy="210" rx="350" ry="206" fill="url(#sky)"/>
-  <path fill="url(#stars)" d="M0 0h600v221H0z"/>
-  <use href="#spark" x="202" y="71"/><use href="#spark" x="510" y="100"/>
-  <use href="#spark" x="92" y="157"/>
+  <path class="stars" fill="url(#stars)" d="M0 0h600v221H0z"/>
+  <use class="spark" href="#spark" x="202" y="71"/><use class="spark s2" href="#spark" x="510" y="100"/>
+  <use class="spark s3" href="#spark" x="92" y="157"/>
   <circle cx="363" cy="135" r="100" fill="url(#sky)"/>
   <circle cx="363" cy="135" r="62" fill="url(#moon)"/>
   <path stroke="#bcb3ff" opacity=".45" d="m100 106 80-37m-55 29 24-11M434 42l49-22"/>
@@ -51,10 +71,12 @@
   </g>
   <path fill="url(#water)" d="M0 246h600v94H0z"/>
   <g stroke-linecap="round" fill="none">
-    <path stroke="#9692e3" stroke-width="2" d="M88 252h90m16 0h34m170 1h100m-360 9h47m39-1h62m184 11h64m-361 12h82m-21 17h45m157 6h55m-14-19h42"/>
-    <path stroke="#e2dcff" stroke-width="3" d="M315 250h91m-78 6h50m10 0h8m-93 6h35m9 0h56m-83 7h65m-45 8h29m10 0h14m-71 8h43m-20 9h30m-20 12h12"/>
-    <path stroke="#111732" stroke-width="3" d="M9 269h115m58 3h55m24 7h41m110-15h79m-86 32h91m-232 7h42m14 14h64"/>
+    <path class="wave" stroke="#9692e3" stroke-width="2" d="M88 252h90m16 0h34m170 1h100m-360 9h47m39-1h62m184 11h64m-361 12h82m-21 17h45m157 6h55m-14-19h42"/>
+    <path class="w2" stroke="#e2dcff" stroke-width="3" d="M315 250h91m-78 6h50m10 0h8m-93 6h35m9 0h56m-83 7h65m-45 8h29m10 0h14m-71 8h43m-20 9h30m-20 12h12"/>
+    <path class="wave w3" stroke="#111732" stroke-width="3" d="M9 269h115m58 3h55m24 7h41m110-15h79m-86 32h91m-232 7h42m14 14h64"/>
   </g>
-  <path fill="#0c1128" d="M202 271h47v-12h10v-8h3v8h10v12h36l-14 12h-82Z"/>
-  <path stroke="#d3ccff" stroke-width="3" stroke-dasharray="4 3" d="M252 265h18"/>
+  <g class="sail"><g class="bob">
+    <path fill="#0c1128" d="M202 271h47v-12h10v-8h3v8h10v12h36l-14 12h-82Z"/>
+    <path stroke="#d3ccff" stroke-width="3" stroke-dasharray="4 3" d="M252 265h18"/>
+  </g></g>
 </svg>
