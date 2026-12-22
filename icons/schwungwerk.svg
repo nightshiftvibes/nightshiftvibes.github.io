@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="n" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="#232c4a"/><stop offset="1" stop-color="#0a0d18"/></radialGradient></defs><rect width="100" height="100" fill="url(#n)"/><path d="M32 81.2 A36 36 0 1 1 68 81.2" fill="none" stroke="#d6b25e" stroke-width="7" stroke-linecap="round"/><line x1="47" y1="30" x2="47" y2="70" stroke="#f3ead2" stroke-width="3" stroke-linecap="round"/><path d="M48 30 L66 36.5 L48 43 Z" fill="#d6b25e"/><ellipse cx="50" cy="71" rx="13" ry="3" fill="#2f6b4a"/><circle cx="58" cy="67" r="3.6" fill="#f3ead2"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <radialGradient id="night" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="#232c4a"/><stop offset="1" stop-color="#0a0d18"/></radialGradient>
+  </defs>
+  <g id="background"><rect width="1024" height="1024" fill="url(#night)"/></g>
+  <g id="arc"><path d="M330 827.23A364 364 0 1 1 694 827.23" fill="none" stroke="#d6b25e" stroke-width="74" stroke-linecap="round"/></g>
+  <g id="symbol">
+    <ellipse cx="512" cy="735" rx="180" ry="46" fill="#3f8a60"/>
+    <path d="M480 312V728" stroke="#f3ead2" stroke-width="34" stroke-linecap="round"/>
+    <path d="M497 300 690 376 497 452Z" fill="#d6b25e"/>
+    <circle cx="600" cy="697" r="42" fill="#f3ead2"/>
+  </g>
+</svg>
