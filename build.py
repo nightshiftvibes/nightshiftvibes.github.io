@@ -75,7 +75,7 @@ T = {
                        "Kein Konto, kein Tracking, keine Werbung.",
                        "Kein Google, kein Meta, keine Datenhändler.",
                        "Jede Zeile Code ist offen und ehrlich."],
-           "apps_h": "Apps", "teaser_h": "Da kommt noch was", "teaser": "Die nächste App ist noch in der Nachtschicht.",
+           "apps_h": "Apps", "teaser_h": "Demnächst mehr", "teaser": "Die nächste App ist noch in der Nachtschicht.",
            "soon": "Bald verfügbar", "updated": "Letzte Codeänderung",
            "about_h": "Was die App macht", "privacy_h": "Datenschutz", "support_h": "Support",
            "support": "Für Fragen, Fehler oder Ideen eröffne ein öffentliches Issue. Bitte lass persönliche Daten weg.",
