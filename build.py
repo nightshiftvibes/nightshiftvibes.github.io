@@ -59,7 +59,8 @@ T = {
                        "No account, no tracking, no ads.",
                        "No Google, no Meta, no data brokers.",
                        "Every line of code is open and honest."],
-           "apps_h": "Apps", "soon": "Coming soon", "updated": "Last code change",
+           "apps_h": "Apps", "teaser_h": "More to come", "teaser": "The next app is still on the night shift.",
+           "soon": "Coming soon", "updated": "Last code change",
            "about_h": "What it does", "privacy_h": "Privacy", "support_h": "Support",
            "support": "For questions, bugs or ideas, open a public issue. Please leave out personal details.",
            "code": "Source code", "issues": "GitHub Issues", "notes": "App privacy notes",
@@ -74,7 +75,8 @@ T = {
                        "Kein Konto, kein Tracking, keine Werbung.",
                        "Kein Google, kein Meta, keine Datenhändler.",
                        "Jede Zeile Code ist offen und ehrlich."],
-           "apps_h": "Apps", "soon": "Bald verfügbar", "updated": "Letzte Codeänderung",
+           "apps_h": "Apps", "teaser_h": "Da kommt noch was", "teaser": "Die nächste App ist noch in der Nachtschicht.",
+           "soon": "Bald verfügbar", "updated": "Letzte Codeänderung",
            "about_h": "Was die App macht", "privacy_h": "Datenschutz", "support_h": "Support",
            "support": "Für Fragen, Fehler oder Ideen eröffne ein öffentliches Issue. Bitte lass persönliche Daten weg.",
            "code": "Quellcode", "issues": "GitHub Issues", "notes": "Datenschutzhinweise zur App",
@@ -233,6 +235,9 @@ def build(with_dates, publish=False):
             tiles += (f'<a class="app" href="{rel(here, PAIRS[a["slug"]][i])}">'
                       f'<img src="{rel(here, "icons/" + a["slug"] + ".svg")}" alt="">'
                       f'<h3>{a["name"]}</h3><p>{e(a[lang])}</p>{metadata(t, dates[a["slug"]])}</a>')
+        # A covered card for an unannounced app. It is not a link and names nothing.
+        tiles += ('<div class="teaser"><div class="covered" aria-hidden="true"><i></i><b></b><b></b></div>'
+                  f'<h3>{e(t["teaser_h"])}</h3><p>{e(t["teaser"])}</p></div>')
         promise = "".join(f"<li>{e(p)}</li>" for p in t["promise"])
         body = (f'<section class="hero"><div><h1>{e(t["tagline"])}</h1><p>{e(t["intro"])}</p></div>'
                 f'<img src="{rel(here, "icons/harbor.svg")}" width="600" height="340" alt=""></section>'
