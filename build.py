@@ -5,7 +5,7 @@ Run locally:   python3 build.py
 In CI:         python3 build.py --dates --publish
 --dates fetches the date of the last commit of each app repository from the GitHub API
 at build time and writes it into the pages. Visitors' browsers never contact GitHub.
---publish stops the build while placeholders like <Anschrift> are left in the pages.
+--publish stops the build while placeholders like <Anschrift> or [LATER: ...] are left in the pages.
 Private data always stops the build: see check_private().
 """
 import html
@@ -24,6 +24,8 @@ OUT = ROOT / "_site"
 ORIGIN = "Made at night in Hamburg, shared with the world."
 CONTACT = "contact@nightshiftvibes.de"
 GH = "https://github.com/nightshiftvibes"
+# Date of the privacy texts in legal/apps/. Change it with every change to them.
+PRIVACY_DATE = "2026-12-25"
 
 # Set "public" to True once the app repository is public; until then no links to it are shown.
 APPS = [
@@ -33,14 +35,16 @@ APPS = [
      "en_long": "Ebbwatt connects to your plug-in hybrid through a Bluetooth OBD adapter. For each trip, see how much fuel you used, how far you drove on electricity and what the trip cost.",
      "de_long": "Ebbwatt liest deinen Plug-in-Hybrid über einen Bluetooth-OBD-Adapter aus. Für jede Fahrt siehst du, wie viel Sprit du verbraucht hast, wie weit du elektrisch gefahren bist und was die Fahrt gekostet hat.",
      "en_privacy": "Trips and locations stay on your iPhone. Exports go only where you send them. Map views come from Apple Maps.",
-     "de_privacy": "Fahrten und Orte bleiben auf deinem iPhone. Exporte gehen nur dorthin, wo du sie hinschickst. Die Kartenansichten kommen von Apple Karten."},
+     "de_privacy": "Fahrten und Orte bleiben auf deinem iPhone. Exporte gehen nur dorthin, wo du sie hinschickst. Die Kartenansichten kommen von Apple Karten.",
+     "en_care": "Please do not send locations, vehicle identification numbers (VIN), exported files or other personal data unless I ask for them.",
+     "de_care": "Bitte schick keine Standorte, Fahrgestellnummern, exportierten Dateien oder andere persönliche Daten mit, solange ich nicht danach frage."},
     {"slug": "luxbrake", "name": "Luxbrake", "public": False,
      "en": "Find the right ND filter and exposure settings for your drone videos.",
      "de": "Finde den passenden ND-Filter und die Belichtung für deine Drohnenvideos.",
      "en_long": "Measure the light with your iPhone camera and choose your drone. Luxbrake tells you which ND filter to put on and which settings to use.",
      "de_long": "Miss das Licht mit der Kamera deines iPhones und wähle deine Drohne. Luxbrake sagt dir, welchen ND-Filter du aufsetzt und welche Einstellungen passen.",
-     "en_privacy": "The camera is used only to measure the light. Measurements and settings stay on your iPhone unless you export them yourself.",
-     "de_privacy": "Die Kamera dient nur zum Messen des Lichts. Messwerte und Einstellungen bleiben auf deinem iPhone, außer du exportierst sie selbst."},
+     "en_privacy": "The camera is used only to measure the light, no images are saved. Filters, profiles and settings stay on your iPhone unless you back them up or share them yourself.",
+     "de_privacy": "Die Kamera dient nur zum Messen des Lichts, es werden keine Bilder gespeichert. Filter, Profile und Einstellungen bleiben auf deinem iPhone, außer du sicherst oder teilst sie selbst."},
     {"slug": "schwungwerk", "name": "Schwungwerk", "public": False,
      "en": "Golf on iPhone and Apple Watch: distances, shot tracking and round analysis.",
      "de": "Golf auf iPhone und Apple Watch: Entfernungen, Schläge erfassen und Runden auswerten.",
@@ -59,12 +63,16 @@ T = {
                        "No account, no tracking, no ads.",
                        "No Google, no Meta, no data brokers.",
                        "Every line of code is open and honest."],
+           "when": "The source code of each app becomes public when the app is released.",
            "apps_h": "Apps", "teaser_h": "More to come", "teaser": "The next app is still on the night shift.",
            "soon": "Coming soon", "updated": "Last code change",
            "about_h": "What it does", "privacy_h": "Privacy", "support_h": "Support",
-           "support": "For questions, bugs or ideas, open a public issue. Please leave out personal details.",
-           "code": "Source code", "issues": "GitHub Issues", "notes": "App privacy notes",
-           "privacy": "Privacy", "later": "The source code and the issue tracker will be linked here when the app is released.",
+           "support": "Questions, bugs or ideas? Write to me:",
+           "care": "Please do not send locations, exported files or other personal data unless I ask for them.",
+           "public": "You can also open a public issue. Please leave out personal details there.",
+           "code": "Source code", "issues": "GitHub Issues", "as_of": "Last updated",
+           "more": "Who is responsible, Apple’s role, email and your rights:", "policy": "Privacy policy",
+           "privacy": "Privacy", "later": "The source code will be linked here when the app is released.",
            "legal_note": "The German version is binding.",
            "licence": "Code under Apache 2.0. App names and icons © nightshiftvibes.de, all rights reserved."},
     "de": {"lang": "Deutsch", "other": "en", "other_label": "English", "prefix": "de/",
@@ -75,12 +83,16 @@ T = {
                        "Kein Konto, kein Tracking, keine Werbung.",
                        "Kein Google, kein Meta, keine Datenhändler.",
                        "Jede Zeile Code ist offen und ehrlich."],
+           "when": "Der Quellcode jeder App wird öffentlich, wenn sie erscheint.",
            "apps_h": "Apps", "teaser_h": "Demnächst mehr", "teaser": "Die nächste App ist noch in der Nachtschicht.",
            "soon": "Bald verfügbar", "updated": "Letzte Codeänderung",
            "about_h": "Was die App macht", "privacy_h": "Datenschutz", "support_h": "Support",
-           "support": "Für Fragen, Fehler oder Ideen eröffne ein öffentliches Issue. Bitte lass persönliche Daten weg.",
-           "code": "Quellcode", "issues": "GitHub Issues", "notes": "Datenschutzhinweise zur App",
-           "privacy": "Datenschutz", "later": "Quellcode und Issues sind hier verlinkt, sobald die App erscheint.",
+           "support": "Fragen, Fehler oder Ideen? Schreib mir:",
+           "care": "Bitte schick keine Standorte, exportierten Dateien oder andere persönliche Daten mit, solange ich nicht danach frage.",
+           "public": "Du kannst auch ein öffentliches Issue eröffnen. Bitte lass dort persönliche Daten weg.",
+           "code": "Quellcode", "issues": "GitHub Issues", "as_of": "Stand",
+           "more": "Verantwortlicher, Rolle von Apple, E-Mail und deine Rechte:", "policy": "Datenschutzerklärung",
+           "privacy": "Datenschutz", "later": "Der Quellcode ist hier verlinkt, sobald die App erscheint.",
            "legal_note": "",
            "licence": "Code unter Apache 2.0. App-Namen und Icons © nightshiftvibes.de, alle Rechte vorbehalten."},
 }
@@ -209,7 +221,7 @@ def check_private():
 
 def check_placeholders(publish):
     found = [str(p.relative_to(OUT)) for p in sorted(OUT.rglob("*.html"))
-             if re.search(r"&lt;[^&]*&gt;", p.read_text(encoding="utf-8"))]
+             if re.search(r"&lt;[^&]*&gt;|\[(?:LATER|USER)\b", p.read_text(encoding="utf-8"))]
     if found and publish:
         raise ValueError("Placeholders left, not publishing: " + ", ".join(found))
     if found:
@@ -238,10 +250,11 @@ def build(with_dates, publish=False):
         # A covered card for an unannounced app. It is not a link and names nothing.
         tiles += ('<div class="teaser"><div class="covered" aria-hidden="true"><i></i><b></b><b></b></div>'
                   f'<h3>{e(t["teaser_h"])}</h3><p>{e(t["teaser"])}</p></div>')
+        when = "" if all(a["public"] for a in APPS) else f'<p class="when">{e(t["when"])}</p>'
         promise = "".join(f"<li>{e(p)}</li>" for p in t["promise"])
         body = (f'<section class="hero"><div><h1>{e(t["tagline"])}</h1><p>{e(t["intro"])}</p></div>'
                 f'<img src="{rel(here, "icons/harbor.svg")}" width="600" height="340" alt=""></section>'
-                f'<section class="promise"><h2>{e(t["promise_h"])}</h2><ul>{promise}</ul></section>'
+                f'<section class="promise"><h2>{e(t["promise_h"])}</h2><ul>{promise}</ul>{when}</section>'
                 f'<h2 class="section">{t["apps_h"]}</h2><div class="apps">{tiles}</div>')
         (OUT / here).write_text(page(lang, "index", "nightshiftvibes", body), encoding="utf-8")
 
@@ -249,16 +262,27 @@ def build(with_dates, publish=False):
             p = PAIRS[a["slug"]][i]
             d = dates[a["slug"]]
             repo = f'{GH}/{a["slug"]}'
-            notes, support = "", f'<p>{e(t["later"])}</p>'
+            # The full text appears once the app session has confirmed it; required before release.
+            source = ROOT / "legal/apps" / f'{a["slug"]}.{lang}.html'
+            if a["public"] and not source.exists():
+                raise ValueError(f"Missing privacy text: {source.name}")
+            details = source.read_text(encoding="utf-8") if source.exists() else ""
+            stand = ".".join(reversed(PRIVACY_DATE.split("-"))) if lang == "de" else PRIVACY_DATE
+            policy = (f'<p>{e(t["more"])} <a href="{rel(p, PAIRS["privacy"][i])}">{t["policy"]}</a></p>'
+                      f'<p>{t["as_of"]}: <time datetime="{PRIVACY_DATE}">{stand}</time></p>')
+            support = (f'<p>{e(t["support"])} <a href="mailto:{CONTACT}">{CONTACT}</a></p>'
+                       f'<p>{e(a.get(lang + "_care", t["care"]))}</p>')
             if a["public"]:
-                notes = f'<a href="{repo}/blob/main/PRIVACY.md">{t["notes"]}</a>'
-                support = (f'<p>{e(t["support"])}</p><a href="{repo}/issues">{t["issues"]}</a> · '
-                           f'<a href="{repo}">{t["code"]}</a>')
+                support += (f'<p>{e(t["public"])}</p><a href="{repo}/issues">{t["issues"]}</a> · '
+                            f'<a href="{repo}">{t["code"]}</a>')
+            else:
+                support += f'<p>{e(t["later"])}</p>'
             body = (f'<article><div class="head"><img src="{rel(p, "icons/" + a["slug"] + ".svg")}" alt="">'
                     f'<div><h1>{a["name"]}</h1>{metadata(t, d)}</div></div>'
                     f'<h2>{t["about_h"]}</h2><p>{e(a[lang + "_long"])}</p>'
-                    f'<h2>{t["privacy_h"]}</h2><p>{e(a[lang + "_privacy"])}</p>'
-                    f'{notes}<h2>{t["support_h"]}</h2>{support}</article>')
+                    f'<h2 id="support">{t["support_h"]}</h2>{support}'
+                    f'<h2 id="privacy">{t["privacy_h"]}</h2><p>{e(a[lang + "_privacy"])}</p>'
+                    f'{details}{policy}</article>')
             (OUT / p).write_text(page(lang, a["slug"], f'{a["name"]} – nightshiftvibes', body), encoding="utf-8")
 
         for key in ("privacy",):

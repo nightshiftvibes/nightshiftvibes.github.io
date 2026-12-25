@@ -79,6 +79,7 @@ nav a:hover { text-decoration: underline; }
 .promise h2 { font-size: 1.35rem; }
 .promise ul { display: grid; padding: 0; list-style: none; margin-top: 1.2rem; gap: 1rem; }
 .promise li { display: flex; gap: .7rem; }
+.promise .when { margin-top: 1.2rem; color: var(--muted); font-size: .9375rem; }
 .promise li::before { content: "✓"; color: var(--accent); font-weight: bold; }
 
 article { max-width: 42rem; margin: 3rem auto; font-size: 1.1rem; color: var(--muted); }
@@ -89,6 +90,13 @@ article h2 { margin: 2rem 0 .65rem; font-size: 1.35rem; }
 .head img { width: 5.5rem; height: 5.5rem; }
 .head .meta { margin-top: .6rem; }
 article p { margin-bottom: .75rem; }
+article h3 { color: var(--text); margin: 1.6rem 0 .5rem; font-size: 1.1rem; }
+article strong, article b { color: var(--text); }
+article ul { padding-left: 1.2rem; margin-bottom: .75rem; }
+article li { margin-bottom: .5rem; }
+.data { margin: 1rem 0 1.25rem; }
+.data dt { color: var(--text); font-weight: 600; border-top: 1px solid var(--line); padding-top: .75rem; margin-top: .75rem; }
+.data dd { margin: .25rem 0 0; font-size: 1rem; }
 address { font-style: normal; }
 .draft { margin: 1.2rem 0; border-left: 3px solid; background: var(--tint); color: var(--accent); padding: .75rem 1rem; }
 footer { margin-top: 3rem; padding: 1.6rem 0 2.4rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
