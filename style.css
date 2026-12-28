@@ -106,6 +106,28 @@ article h2 { margin: 2rem 0 .65rem; font-size: 1.35rem; }
     clip-path: inset(0 -100vmax);
   }
 }
+/* A phone held sideways: icon and name stay on the left, the text scrolls beside them. */
+@media (max-height: 33.99em) and (min-width: 36em) {
+  .app-page { scroll-padding-top: 1rem; }
+  .app-page .wrap { display: grid; grid-template-columns: 11rem minmax(0, 1fr); column-gap: 2rem; }
+  .app-page header {
+    grid-row: 1 / span 2;
+    align-self: start;
+    position: sticky;
+    top: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: .75rem;
+    border: 0;
+  }
+  .app-page .head { order: 1; flex: none; flex-direction: column; align-items: flex-start; }
+  .app-page .head > div { flex: none; flex-direction: column; align-items: flex-start; }
+  .app-page .brand { flex-wrap: nowrap; font-size: 1.1rem; }
+  .app-page .brand img { width: 1.6rem; height: 1.6rem; }
+  .app-page nav { order: 2; }
+  .app-page article { margin: 1.25rem 0 0; }
+}
 article p { margin-bottom: .75rem; }
 article h3 { color: var(--text); margin: 1.6rem 0 .5rem; font-size: 1.1rem; }
 article strong, article b { color: var(--text); }
