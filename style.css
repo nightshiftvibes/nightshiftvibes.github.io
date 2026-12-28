@@ -86,9 +86,26 @@ article { max-width: 42rem; margin: 3rem auto; font-size: 1.1rem; color: var(--m
 article h1, article h2 { color: var(--text); }
 article h1 { font-size: clamp(1.9rem, 5vw, 2.75rem); }
 article h2 { margin: 2rem 0 .65rem; font-size: 1.35rem; }
-.head { gap: 1rem; }
-.head img { width: 5.5rem; height: 5.5rem; }
-.head .meta { margin-top: .6rem; }
+/* App pages: the header with the app's icon and name stays in view. Not on low screens, there it would cover too much. */
+.head { flex-basis: 100%; gap: .85rem; padding: .35rem 0 .1rem; }
+.head > div { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .9rem; }
+.head img { width: 3rem; height: 3rem; }
+.head h1 { font-size: 1.6rem; }
+.head .meta { margin: 0; }
+.app-page article { margin-top: 2rem; }
+.app-page article h2:first-child { margin-top: 0; }
+@media (min-height: 34em) {
+  .app-page { scroll-padding-top: 10rem; }
+  .app-page header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: .6rem 0;
+    background: #171d33;
+    box-shadow: 0 0 0 100vmax #171d33;
+    clip-path: inset(0 -100vmax);
+  }
+}
 article p { margin-bottom: .75rem; }
 article h3 { color: var(--text); margin: 1.6rem 0 .5rem; font-size: 1.1rem; }
 article strong, article b { color: var(--text); }

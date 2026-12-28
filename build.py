@@ -111,7 +111,8 @@ def rel(from_path, to_path):
     return "../" * depth + to_path
 
 
-def page(lang, key, title, body):
+def page(lang, key, title, body, head=""):
+    """head: icon and name of an app; the page then keeps its header in view while scrolling."""
     t = T[lang]
     here = PAIRS[key][0 if lang == "en" else 1]
     there = PAIRS[key][1 if lang == "en" else 0]
@@ -121,7 +122,7 @@ def page(lang, key, title, body):
     # The privacy page names the person responsible, so search engines should leave it out.
     robots = '<meta name="robots" content="noindex, noarchive">\n' if key == "privacy" else ""
     return f"""<!DOCTYPE html>
-<html lang="{lang}">
+<html lang="{lang}"{' class="app-page"' if head else ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -132,7 +133,7 @@ def page(lang, key, title, body):
 <link rel="alternate" hreflang="{t['other']}" href="{rel(here, there)}">
 </head>
 <body><div class="wrap">
-<header><a class="brand" href="{rel(here, home)}"><img src="{rel(here, 'icons/nightshift.svg')}" width="32" height="32" alt="">nightshiftvibes</a><nav>{nav}</nav></header>
+<header><a class="brand" href="{rel(here, home)}"><img src="{rel(here, 'icons/nightshift.svg')}" width="32" height="32" alt="">nightshiftvibes</a><nav>{nav}</nav>{head}</header>
 <main>{body}</main>
 <footer>
 <a href="{rel(here, PAIRS['privacy'][0 if lang == 'en' else 1])}">{t['privacy']}</a>
@@ -277,13 +278,13 @@ def build(with_dates, publish=False):
                             f'<a href="{repo}">{t["code"]}</a>')
             else:
                 support += f'<p>{e(t["later"])}</p>'
-            body = (f'<article><div class="head"><img src="{rel(p, "icons/" + a["slug"] + ".svg")}" alt="">'
-                    f'<div><h1>{a["name"]}</h1>{metadata(t, d)}</div></div>'
-                    f'<h2>{t["about_h"]}</h2><p>{e(a[lang + "_long"])}</p>'
+            head = (f'<div class="head"><img src="{rel(p, "icons/" + a["slug"] + ".svg")}" alt="">'
+                    f'<div><h1>{a["name"]}</h1>{metadata(t, d)}</div></div>')
+            body = (f'<article><h2>{t["about_h"]}</h2><p>{e(a[lang + "_long"])}</p>'
                     f'<h2 id="support">{t["support_h"]}</h2>{support}'
                     f'<h2 id="privacy">{t["privacy_h"]}</h2><p>{e(a[lang + "_privacy"])}</p>'
                     f'{details}{policy}</article>')
-            (OUT / p).write_text(page(lang, a["slug"], f'{a["name"]} – nightshiftvibes', body), encoding="utf-8")
+            (OUT / p).write_text(page(lang, a["slug"], f'{a["name"]} – nightshiftvibes', body, head), encoding="utf-8")
 
         for key in ("privacy",):
             p = PAIRS[key][i]
