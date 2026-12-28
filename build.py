@@ -36,6 +36,13 @@ APPS = [
      "de_long": "Ebbwatt liest deinen Plug-in-Hybrid über einen Bluetooth-OBD-Adapter aus. Für jede Fahrt siehst du, wie viel Sprit du verbraucht hast, wie weit du elektrisch gefahren bist und was die Fahrt gekostet hat.",
      "en_privacy": "Trips and locations stay on your iPhone. Exports go only where you send them. Map views come from Apple Maps.",
      "de_privacy": "Fahrten und Orte bleiben auf deinem iPhone. Exporte gehen nur dorthin, wo du sie hinschickst. Die Kartenansichten kommen von Apple Karten.",
+     # Pictures of the running app in shots/<slug>/<language>-<name>.jpg, without device and status bar, 640 x 1308.
+     "shots": [("1-drive", "Drive screen: average fuel use, distance, share with the engine off and cost so far",
+                "Fahransicht: Durchschnittsverbrauch, Strecke, Anteil ohne Motor und bisherige Kosten"),
+               ("2-trip", "A single trip: battery level over time, distance and powertrain",
+                "Eine einzelne Fahrt: Akkustand im Verlauf, Strecke und Antrieb"),
+               ("3-month", "A month: trips, driving time, energy, cost and distance per day",
+                "Ein Monat: Fahrten, Fahrzeit, Energie, Kosten und Strecke pro Tag")],
      "en_care": "Please do not send locations, vehicle identification numbers (VIN), exported files or other personal data unless I ask for them.",
      "de_care": "Bitte schick keine Standorte, Fahrgestellnummern, exportierten Dateien oder andere persönliche Daten mit, solange ich nicht danach frage."},
     {"slug": "luxbrake", "name": "Luxbrake", "public": False,
@@ -66,7 +73,7 @@ T = {
            "when": "The source code of each app becomes public when the app is released.",
            "apps_h": "Apps", "teaser_h": "More to come", "teaser": "The next app is still on the night shift.",
            "soon": "Coming soon", "updated": "Last code change",
-           "about_h": "What it does", "privacy_h": "Privacy", "support_h": "Support",
+           "about_h": "What it does", "shots": "Pictures of the app", "privacy_h": "Privacy", "support_h": "Support",
            "support": "Questions, bugs or ideas? Write to me:",
            "care": "Please do not send locations, exported files or other personal data unless I ask for them.",
            "public": "You can also open a public issue. Please leave out personal details there.",
@@ -86,7 +93,7 @@ T = {
            "when": "Der Quellcode jeder App wird öffentlich, wenn sie erscheint.",
            "apps_h": "Apps", "teaser_h": "Demnächst mehr", "teaser": "Die nächste App ist noch in der Nachtschicht.",
            "soon": "Bald verfügbar", "updated": "Letzte Codeänderung",
-           "about_h": "Was die App macht", "privacy_h": "Datenschutz", "support_h": "Support",
+           "about_h": "Was die App macht", "shots": "Bilder der App", "privacy_h": "Datenschutz", "support_h": "Support",
            "support": "Fragen, Fehler oder Ideen? Schreib mir:",
            "care": "Bitte schick keine Standorte, exportierten Dateien oder andere persönliche Daten mit, solange ich nicht danach frage.",
            "public": "Du kannst auch ein öffentliches Issue eröffnen. Bitte lass dort persönliche Daten weg.",
@@ -236,6 +243,7 @@ def build(with_dates, publish=False):
     (OUT / "apps").mkdir()
     shutil.copy(ROOT / "style.css", OUT)
     shutil.copytree(ROOT / "icons", OUT / "icons")
+    shutil.copytree(ROOT / "shots", OUT / "shots")
     (OUT / ".nojekyll").write_text("")
     dates = {a["slug"]: (last_commit(a["slug"]) if with_dates and a["public"] else None) for a in APPS}
 
@@ -280,7 +288,11 @@ def build(with_dates, publish=False):
                 support += f'<p>{e(t["later"])}</p>'
             head = (f'<div class="head"><img src="{rel(p, "icons/" + a["slug"] + ".svg")}" alt="">'
                     f'<div><h1>{a["name"]}</h1>{metadata(t, d)}</div></div>')
-            body = (f'<article><h2>{t["about_h"]}</h2><p>{e(a[lang + "_long"])}</p>'
+            shots = "".join(f'<img src="{rel(p, "shots/" + a["slug"] + "/" + lang + "-" + s[0] + ".jpg")}" '
+                            f'width="640" height="1308" alt="{e(s[1 + i])}">' for s in a.get("shots", []))
+            if shots:
+                shots = f'<div class="shots" role="region" aria-label="{t["shots"]}" tabindex="0">{shots}</div>'
+            body = (f'<article><h2>{t["about_h"]}</h2><p>{e(a[lang + "_long"])}</p>{shots}'
                     f'<h2 id="support">{t["support_h"]}</h2>{support}'
                     f'<h2 id="privacy">{t["privacy_h"]}</h2><p>{e(a[lang + "_privacy"])}</p>'
                     f'{details}{policy}</article>')
