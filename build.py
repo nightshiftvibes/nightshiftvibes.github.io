@@ -8,6 +8,7 @@ at build time and writes it into the pages. Visitors' browsers never contact Git
 --publish stops the build while placeholders like <Anschrift> or [LATER: ...] are left in the pages.
 Private data always stops the build: see check_private().
 """
+import hashlib
 import html
 import json
 import re
@@ -73,7 +74,7 @@ T = {
            "when": "The source code of each app becomes public when the app is released.",
            "apps_h": "Apps", "teaser_h": "More to come", "teaser": "The next app is still on the night shift.",
            "soon": "Coming soon", "updated": "Last code change",
-           "about_h": "What it does", "shots": "Pictures of the app", "privacy_h": "Privacy", "support_h": "Support",
+           "about_h": "What it does", "shots": "Pictures of the app", "larger": "Larger", "close": "Close", "privacy_h": "Privacy", "support_h": "Support",
            "support": "Questions, bugs or ideas? Write to me:",
            "care": "Please do not send locations, exported files or other personal data unless I ask for them.",
            "public": "You can also open a public issue. Please leave out personal details there.",
@@ -93,7 +94,7 @@ T = {
            "when": "Der Quellcode jeder App wird öffentlich, wenn sie erscheint.",
            "apps_h": "Apps", "teaser_h": "Demnächst mehr", "teaser": "Die nächste App ist noch in der Nachtschicht.",
            "soon": "Bald verfügbar", "updated": "Letzte Codeänderung",
-           "about_h": "Was die App macht", "shots": "Bilder der App", "privacy_h": "Datenschutz", "support_h": "Support",
+           "about_h": "Was die App macht", "shots": "Bilder der App", "larger": "Größer", "close": "Schließen", "privacy_h": "Datenschutz", "support_h": "Support",
            "support": "Fragen, Fehler oder Ideen? Schreib mir:",
            "care": "Bitte schick keine Standorte, exportierten Dateien oder andere persönliche Daten mit, solange ich nicht danach frage.",
            "public": "Du kannst auch ein öffentliches Issue eröffnen. Bitte lass dort persönliche Daten weg.",
@@ -135,7 +136,7 @@ def page(lang, key, title, body, head=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 {robots}<meta name="description" content="{e(t['tagline'])}">
-<link rel="stylesheet" href="{rel(here, 'style.css')}">
+<link rel="stylesheet" href="{rel(here, 'style.css')}?v={STYLE_VERSION}">
 <link rel="icon" href="{rel(here, 'icons/nightshift.svg')}">
 <link rel="alternate" hreflang="{t['other']}" href="{rel(here, there)}">
 </head>
@@ -151,6 +152,10 @@ def page(lang, key, title, body, head=""):
 </footer>
 </div></body></html>
 """
+
+
+# Browsers keep style.css for a while. A new address after each change makes them load it again.
+STYLE_VERSION = hashlib.sha256((ROOT / "style.css").read_bytes()).hexdigest()[:8]
 
 
 def last_commit(repo):
@@ -288,10 +293,15 @@ def build(with_dates, publish=False):
                 support += f'<p>{e(t["later"])}</p>'
             head = (f'<div class="head"><img src="{rel(p, "icons/" + a["slug"] + ".svg")}" alt="">'
                     f'<div><h1>{a["name"]}</h1>{metadata(t, d)}</div></div>')
-            shots = "".join(f'<img src="{rel(p, "shots/" + a["slug"] + "/" + lang + "-" + s[0] + ".jpg")}" '
-                            f'width="640" height="1308" alt="{e(s[1 + i])}">' for s in a.get("shots", []))
-            if shots:
-                shots = f'<div class="shots" role="region" aria-label="{t["shots"]}" tabindex="0">{shots}</div>'
+            # Small pictures that open large. The popover attribute does this without JavaScript.
+            small, large = "", ""
+            for s in a.get("shots", []):
+                img = (f'<img src="{rel(p, "shots/" + a["slug"] + "/" + lang + "-" + s[0] + ".jpg")}" '
+                       f'width="640" height="1308" alt="{e(s[1 + i])}">')
+                small += f'<button type="button" popovertarget="shot-{s[0]}" title="{t["larger"]}">{img}</button>'
+                large += (f'<div class="large" id="shot-{s[0]}" popover><button type="button" popovertarget="shot-{s[0]}" '
+                          f'popovertargetaction="hide" title="{t["close"]}">{img}</button></div>')
+            shots = f'<div class="shots" role="group" aria-label="{t["shots"]}">{small}</div>{large}' if small else ""
             body = (f'<article><h2>{t["about_h"]}</h2><p>{e(a[lang + "_long"])}</p>{shots}'
                     f'<h2 id="support">{t["support_h"]}</h2>{support}'
                     f'<h2 id="privacy">{t["privacy_h"]}</h2><p>{e(a[lang + "_privacy"])}</p>'

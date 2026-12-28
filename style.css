@@ -104,6 +104,8 @@ article h2 { margin: 2rem 0 .65rem; font-size: 1.35rem; }
     background: #171d33;
     box-shadow: 0 0 0 100vmax #171d33;
     clip-path: inset(0 -100vmax);
+    /* The line below runs across the whole window, like the background. */
+    border-image: linear-gradient(var(--line), var(--line)) 1 / 0 0 1px / 0 100vmax;
   }
 }
 /* A phone held sideways: icon and name stay on the left, the text scrolls beside them. */
@@ -133,9 +135,16 @@ article h3 { color: var(--text); margin: 1.6rem 0 .5rem; font-size: 1.1rem; }
 article strong, article b { color: var(--text); }
 article ul { padding-left: 1.2rem; margin-bottom: .75rem; }
 article li { margin-bottom: .5rem; }
-/* Three pictures side by side; on a narrow screen they keep their size and are swiped. */
-.shots { display: flex; gap: .9rem; margin: 1.4rem 0; overflow-x: auto; scroll-snap-type: x proximity; }
-.shots img { flex: 1 0 13rem; min-width: 0; width: 13rem; height: auto; scroll-snap-align: start; border-radius: 1.1rem; border: 1px solid var(--line); }
+/* Three small pictures side by side. A click opens one as large as the window allows. */
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.5rem, 2vw, .9rem); max-width: 34rem; margin: 1.4rem 0; }
+.shots button, .large button { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.shots img { display: block; width: 100%; height: auto; border-radius: clamp(.6rem, 2vw, 1rem); border: 1px solid var(--line); }
+.shots button:hover img { border-color: var(--accent); }
+.large { margin: auto; padding: 0; border: 0; background: none; overflow: visible; }
+.large::backdrop { background: #05070ee6; }
+.large button { cursor: zoom-out; }
+.large img { display: block; width: auto; height: auto; max-width: 94vw; max-height: 94vh; max-height: 94dvh; border-radius: 1.4rem; border: 1px solid var(--line); }
+@supports not selector(:popover-open) { .large { display: none; } }
 .data { margin: 1rem 0 1.25rem; }
 .data dt { color: var(--text); font-weight: 600; border-top: 1px solid var(--line); padding-top: .75rem; margin-top: .75rem; }
 .data dd { margin: .25rem 0 0; font-size: 1rem; }
