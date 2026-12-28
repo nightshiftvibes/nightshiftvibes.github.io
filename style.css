@@ -136,7 +136,7 @@ article strong, article b { color: var(--text); }
 article ul { padding-left: 1.2rem; margin-bottom: .75rem; }
 article li { margin-bottom: .5rem; }
 /* Three small pictures side by side. A click opens one as large as the window allows. */
-.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.5rem, 2vw, .9rem); max-width: 34rem; margin: 1.4rem 0; }
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.5rem, 2vw, .9rem); margin: 1.4rem 0; }
 .shots button, .large button { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .shots img { display: block; width: 100%; height: auto; border-radius: clamp(.6rem, 2vw, 1rem); border: 1px solid var(--line); }
 .shots button:hover img { border-color: var(--accent); }
