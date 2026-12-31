@@ -29,6 +29,7 @@ GH = "https://github.com/nightshiftvibes"
 PRIVACY_DATE = "2026-12-25"
 
 # Set "public" to True once the app repository is public; until then no links to it are shown.
+# "store" is the address in the App Store; without it the page says "Coming soon".
 APPS = [
     {"slug": "ebbwatt", "name": "Ebbwatt", "public": False,
      "en": "Trip log for plug-in hybrids: fuel, electric share and cost per trip.",
@@ -46,7 +47,8 @@ APPS = [
                 "Ein Monat: Fahrten, Fahrzeit, Energie, Kosten und Strecke pro Tag")],
      "en_care": "Please do not send locations, vehicle identification numbers (VIN), exported files or other personal data unless I ask for them.",
      "de_care": "Bitte schick keine Standorte, Fahrgestellnummern, exportierten Dateien oder andere persönliche Daten mit, solange ich nicht danach frage."},
-    {"slug": "luxbrake", "name": "Luxbrake", "public": False,
+    {"slug": "luxbrake", "name": "Luxbrake", "public": True,
+     "store": "https://apps.apple.com/app/id6850844095",
      "en": "Find the right ND filter and exposure settings for your drone videos.",
      "de": "Finde den passenden ND-Filter und die Belichtung für deine Drohnenvideos.",
      "en_long": "Measure the light with your iPhone camera and choose your drone. Luxbrake tells you which ND filter to put on and which settings to use.",
@@ -79,7 +81,7 @@ T = {
                        "Every line of code is open and honest."],
            "when": "The source code of each app becomes public when the app is released.",
            "apps_h": "Apps", "teaser_h": "More to come", "teaser": "The next app is still on the night shift.",
-           "soon": "Coming soon", "updated": "Last code change",
+           "soon": "Coming soon", "in_store": "On the App Store", "download": "Download on the App Store", "updated": "Last code change",
            "about_h": "What it does", "shots": "Pictures of the app", "larger": "Larger", "close": "Close", "privacy_h": "Privacy", "support_h": "Support",
            "support": "Questions, bugs or ideas? Write to me:",
            "care": "Please do not send locations, exported files or other personal data unless I ask for them.",
@@ -99,7 +101,7 @@ T = {
                        "Jede Zeile Code ist offen und ehrlich."],
            "when": "Der Quellcode jeder App wird öffentlich, wenn sie erscheint.",
            "apps_h": "Apps", "teaser_h": "Demnächst mehr", "teaser": "Die nächste App ist noch in der Nachtschicht.",
-           "soon": "Bald verfügbar", "updated": "Letzte Codeänderung",
+           "soon": "Bald verfügbar", "in_store": "Im App Store", "download": "Laden im App Store", "updated": "Letzte Codeänderung",
            "about_h": "Was die App macht", "shots": "Bilder der App", "larger": "Größer", "close": "Schließen", "privacy_h": "Datenschutz", "support_h": "Support",
            "support": "Fragen, Fehler oder Ideen? Schreib mir:",
            "care": "Bitte schick keine Standorte, exportierten Dateien oder andere persönliche Daten mit, solange ich nicht danach frage.",
@@ -175,10 +177,17 @@ def last_commit(repo):
         return None
 
 
-def metadata(t, stamp):
+def metadata(t, stamp, app, badge=None):
+    """badge: path of Apple's badge. It is a link, so tiles, which are links themselves, get a text instead."""
     change = (f'<span>{t["updated"]}: <time datetime="{stamp}">{stamp}</time></span>'
               if stamp else "")
-    return f'<div class="meta"><span class="badge">{t["soon"]}</span>{change}</div>'
+    if app.get("store") and badge:
+        # Apple's rules: unchanged artwork, at least 40 px high on screens.
+        state = (f'<a class="store" href="{app["store"]}">'
+                 f'<img src="{badge}" width="120" height="40" alt="{t["download"]}"></a>')
+    else:
+        state = f'<span class="badge">{t["in_store"] if app.get("store") else t["soon"]}</span>'
+    return f'<div class="meta">{state}{change}</div>'
 
 
 class LinkCheck(HTMLParser):
@@ -266,7 +275,7 @@ def build(with_dates, publish=False):
         for a in APPS:
             tiles += (f'<a class="app" href="{rel(here, PAIRS[a["slug"]][i])}">'
                       f'<img src="{rel(here, "icons/" + a["slug"] + ".svg")}" alt="">'
-                      f'<h3>{a["name"]}</h3><p>{e(a[lang])}</p>{metadata(t, dates[a["slug"]])}</a>')
+                      f'<h3>{a["name"]}</h3><p>{e(a[lang])}</p>{metadata(t, dates[a["slug"]], a)}</a>')
         # A covered card for an unannounced app. It is not a link and names nothing.
         tiles += ('<div class="teaser"><div class="covered" aria-hidden="true"><i></i><b></b><b></b></div>'
                   f'<h3>{e(t["teaser_h"])}</h3><p>{e(t["teaser"])}</p></div>')
@@ -298,7 +307,7 @@ def build(with_dates, publish=False):
             else:
                 support += f'<p>{e(t["later"])}</p>'
             head = (f'<div class="head"><img src="{rel(p, "icons/" + a["slug"] + ".svg")}" alt="">'
-                    f'<div><h1>{a["name"]}</h1>{metadata(t, d)}</div></div>')
+                    f'<div><h1>{a["name"]}</h1>{metadata(t, d, a, rel(p, f"icons/app-store-{lang}.svg"))}</div></div>')
             # Small pictures that open large. The popover attribute does this without JavaScript.
             small, large = "", ""
             for s in a.get("shots", []):

@@ -75,6 +75,10 @@ nav a:hover { text-decoration: underline; }
 .covered b:last-child { width: min(42%, 14rem); }
 .meta { margin-top: auto; gap: .65rem; font-size: .8125rem; color: var(--muted); }
 .badge { padding: .24rem .75rem; background: var(--tint); color: var(--accent); border-radius: 2rem; font-weight: 600; }
+.store { display: block; }
+/* Apple asks for free space of a quarter of the height around the badge. */
+.head .store { padding: 0; margin: .35rem 0; }
+.head .store img { display: block; width: 7.5rem; height: 2.5rem; border-radius: 0; box-shadow: none; }
 .promise { margin: 1rem 0 2.2rem; background: var(--tint); border-color: #bdb3ff47; }
 .promise h2 { font-size: 1.35rem; }
 .promise ul { display: grid; padding: 0; list-style: none; margin-top: 1.2rem; gap: 1rem; }
@@ -95,7 +99,7 @@ article h2 { margin: 2rem 0 .65rem; font-size: 1.35rem; }
 .app-page article { margin-top: 2rem; }
 .app-page article h2:first-child { margin-top: 0; }
 @media (min-height: 34em) {
-  .app-page { scroll-padding-top: 10rem; }
+  .app-page { scroll-padding-top: 13rem; }
   .app-page header {
     position: sticky;
     top: 0;
